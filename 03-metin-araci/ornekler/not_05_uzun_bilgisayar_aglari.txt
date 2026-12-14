@@ -1,0 +1,38 @@
+Bilgisayar Ağları - Kapsamlı Vize Tekrar Notu (Taşıma Katmanı: TCP vs UDP, Akış ve Tıkanıklık Kontrolü, DNS ve HTTP Evrimi)
+
+1. BÖLÜM: TAŞIMA KATMANININ (TRANSPORT LAYER) ROLÜ VE ÇOĞULLAMA
+Ağ katmanı (IP) paketleri yalnızca bir bilgisayardan (host) diğer bilgisayara ulaştırır (host-to-host iletişim); ancak bilgisayarın içinde aynı anda tarayıcı, Spotify, SSH ve oyun istemcisi çalışıyor olabilir. Taşıma katmanı, port numaraları (16-bit: 0 ile 65535 arası; 0-1023 arası well-known portlar ör. HTTP 80, HTTPS 443, DNS 53, SSH 22) sayesinde veriyi doğru sürece teslim eder (process-to-process iletişim). Göndericide farklı soketlerden gelen veriye port başlığı ekleyip ağ katmanına indirmeye Multiplexing (Çoğullama), alıcıda gelen segmenti port numarasına bakıp doğru sokete yönlendirmeye Demultiplexing denir.
+Önemli sınav detayı: UDP soketi sadece 2'li demet (Hedef IP, Hedef Port) ile tanımlanır; yani farklı iki istemciden aynı hedef IP ve hedef porta gelen UDP paketleri sunucuda AYNI sokete düşer. Buna karşılık bağlantılı çalışan TCP soketi 4'lü demet (Kaynak IP, Kaynak Port, Hedef IP, Hedef Port) ile tanımlanır; böylece bir web sunucusu 443 portundan binlerce farklı istemciye ayrı TCP soketleri üzerinden aynı anda hizmet verebilir!
+
+2. BÖLÜM: UDP (USER DATAGRAM PROTOCOL) NEDEN HÂLÂ KULLANILIYOR?
+UDP bağlantısızdır (connectionless), el sıkışma (handshake) yapmaz, paketlerin sırayla veya eksiksiz gideceğini garanti etmez, tıkanıklık kontrolü yoktur. Başlık boyutu sadece 8 byte'tır (Kaynak Port 2B, Hedef Port 2B, Uzunluk 2B, Checksum 2B).
+Peki madem güvenilmez, neden kullanıyoruz?
+- Bağlantı kurma gecikmesi (1 RTT handshake) yoktur.
+- Gönderici hızını kısan tıkanıklık kontrolü olmadığı için gerçek zamanlı ses/görüntü görüşmelerinde (WebRTC, Zoom) ve online oyunlarda düşük gecikme sağlar; birkaç paketin kaybolması görüntünün 2 saniye donmasından iyidir.
+- DNS sorguları tek istek-tek cevap olduğu için TCP kur-kapat yüküne girmeden UDP 53 üzerinden hızlıca çalışır (ancak yanıt 512 byte'ı aşarsa veya zone transfer yapılacaksa DNS de TCP'ye geçer, hoca bunu sözlüde sordu!).
+- Ayrıca HTTP/3'ün temelini oluşturan QUIC protokolü, UDP üzerinde kendi güvenilirliğini ve şifrelemesini (TLS 1.3 gömülü) uygulama katmanında inşa ederek TCP'deki Head-of-Line Blocking sorununu çözer.
+
+3. BÖLÜM: TCP (TRANSMISSION CONTROL PROTOCOL) VE 3 AŞAMALI EL SIKIŞMA
+TCP güvenilir, sıralı, bayt akışı (byte-stream) odaklı, tam çift yönlü (full-duplex) ve noktadan noktaya (point-to-point; multicast desteklemez!) bir protokoldür. Standart TCP başlığı 20 byte'tır (opsiyonlarla 60 byte'a çıkabilir).
+Bağlantı Kurulumu (3-Way Handshake):
+1) İstemci -> Sunucu: SYN=1, Seq=x (rastgele bir başlangıç sıra numarası ISN seçilir; güvenlik ve eski paketlerin karışmaması için 0 seçilmez!). Veri taşımaz.
+2) Sunucu -> İstemci: SYN=1, ACK=1, Seq=y, AckNum=x+1. Sunucu kendi başlangıç numarasını bildirir ve istemcinin paketini onaylar. (Tuzak: Sunucu bu aşamada kaynak ayırdığı için saldırgan binlerce sahte SYN yollayıp 3. adımı tamamlamazsa SYN Flood saldırısı oluşur; çözümü SYN Cookies kullanmaktır!)
+3) İstemci -> Sunucu: SYN=0, ACK=1, Seq=x+1, AckNum=y+1. Bu üçüncü segment artık uygulama verisi (ör. HTTP isteği) taşıyabilir!
+Bağlantı Kapatma ise normalde 4 aşamalıdır (FIN -> ACK ve karşı taraftan FIN -> ACK); bağlantıyı aktif kapatan taraf son ACK'i attıktan sonra ağda gecikmiş paketler yeni bağlantıya karışmasın diye 2*MSL süresi boyunca TIME_WAIT durumunda bekler.
+
+4. BÖLÜM: AKIŞ KONTROLÜ (FLOW CONTROL) İLE TIKANIKLIK KONTROLÜ (CONGESTION CONTROL) FARKI
+Öğrencilerin sınavda en çok karıştırdığı iki kavram (hoca kesin soracağım dedi):
+- Akış Kontrolü (Flow Control): Göndericinin, ALICININ tampon belleğini (receive buffer) taşırmamasını sağlar. Alıcı her segment başlığındaki `rwnd` (Receive Window) alanıyla "benim tamponumda şu kadar boş yer kaldı" diye göndericiyi bilgilendirir.
+- Tıkanıklık Kontrolü (Congestion Control): Göndericinin, AĞDAKİ YÖNLENDİRİCİLERİ (router kuyruklarını) taşırmamasını sağlar. Gönderici `cwnd` (Congestion Window) adlı bir değişken tutar ve ağa aynı anda onaylanmamış en fazla `min(cwnd, rwnd)` kadar veri basabilir!
+
+TCP Tıkanıklık Kontrolü Aşamaları (AIMD - Additive Increase Multiplicative Decrease):
+1) Slow Start (Yavaş Başlangıç): İsmi yavaş ama artışı ÜSTELDİR! `cwnd = 1 MSS` ile başlar, her RTT'de ikiye katlanır (1 -> 2 -> 4 -> 8 MSS...) ta ki `ssthresh` (eşik) değerine ulaşana veya kayıp yaşanana kadar.
+2) Congestion Avoidance (Tıkanıklıktan Kaçınma): `cwnd >= ssthresh` olunca üstel artış biter, her RTT'de `cwnd` yalnızca +1 MSS doğrusal (linear) artırılır.
+3) Kayıp Tespiti Durumunda Tepki Farkı (TCP Reno):
+   - Eğer 3 Duplicate ACK (3 tekrarlı onay) gelirse: Ağ tamamen çökmemiştir, arkadaki paketler ulaşıyordur! Fast Retransmit ile kayıp paket süre dolmadan hemen tekrar yollanır, `ssthresh = cwnd / 2` yapılır ve `cwnd` sıfırlanmadan yarıdan devam eder (Fast Recovery).
+   - Eğer Timeout (Zaman aşımı) olursa: Ağda ciddi tıkanıklık vardır! `ssthresh = cwnd / 2` yapılır ama `cwnd = 1 MSS` değerine sert şekilde düşürülüp tekrar Slow Start'a dönülür.
+
+5. BÖLÜM: UYGULAMA KATMANINDA HTTP/1.1, HTTP/2 VE HTTP/3 KISA ÖZETİ
+- HTTP/1.1: Kalıcı TCP bağlantısı (keep-alive) getirdi ama aynı bağlantıda öndeki büyük bir yanıt bitmeden arkadaki yanıtlar beklediği için Head-of-Line (HOL) Blocking yaşanır.
+- HTTP/2: Tek TCP bağlantısı üzerinde ikili çerçeveleme (binary framing) ve akış çoğullama (stream multiplexing) ile uygulama katmanı HOL sorununu çözdü; fakat alt katmanda tek bir TCP paketi kaybolursa işletim sistemi tüm TCP akışlarını bekletmeye devam eder (TCP-level HOL blocking).
+- HTTP/3: TCP yerine UDP tabanlı QUIC kullanır; her akış bağımsız olduğundan bir akıştaki paket kaybı diğer akışları durdurmaz ve bağlantı kurulumu TLS dahil 1-RTT (hatta daha önce bağlanıldıysa 0-RTT) sürer.

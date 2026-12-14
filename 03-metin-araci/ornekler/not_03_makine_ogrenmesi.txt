@@ -1,0 +1,19 @@
+Makine Öğrenmesine Giriş - Ders 5: Overfitting, Bias-Variance Dengesi ve Regularization
+
+model eğitim verisini anlamak yerine ezberlerse buna overfitting (aşırı öğrenme) deniyor. eğitim hatası (train loss) çok düşük mesela %1 ama test / validation hatası %28 çıkıyorsa kesin overfitting var.
+tam tersi model çok basit kalırsa (ör. doğrusal olmayan veriye düz çizgi uydurmak) hem train hatası yüksek hem test hatası yüksek oluyor -> underfitting (eksik öğrenme).
+
+Bias - Variance Tradeoff:
+- Yüksek Bias (Yanlılık) = modelin varsayımları fazla katı/basit -> Underfitting'e yol açar.
+- Yüksek Variance (Varyans) = model eğitim setindeki en ufak gürültüye bile aşırı duyarlı -> Overfitting'e yol açar.
+Toplam Beklenen Hata = Bias^2 + Variance + Irreducible Error (indirgenemez gürültü).
+Hoca uyardı: daha fazla özellik (feature) veya polinom derecesi eklemek bias'ı düşürür ama variance'ı artırır!
+
+Overfitting'i önlemek için ne yaparız?
+1. Daha fazla ve çeşitli eğitim verisi toplamak (her zaman mümkün değil).
+2. Regularization (Düzenlileştirme): Kayıp fonksiyonuna (Loss) ağırlıkların büyüklüğünü cezalandıran bir terim ekliyoruz, lambda (λ) hiperparametresi ceza şiddetini belirler.
+   - L1 Regularization (Lasso): Ceza terimi λ * Σ|w_i|. Bazı ağırlıkları TAMAMEN SIFIR yapar! Bu yüzden otomatik özellik seçimi (feature selection) için süperdir (seyrek / sparse model üretir).
+   - L2 Regularization (Ridge): Ceza terimi λ * Σ(w_i^2). Ağırlıkları sıfıra çok yaklaştırır ama tam sıfırlamaz, büyük ağırlıkları karesiyle orantılı sert cezalandırır.
+   (λ çok büyük seçilirse ne olur? Ağırlıklar aşırı küçülür ve model underfitting'e düşer! Sınav sorusu adayı.)
+3. Cross-Validation (k-Katlı Çapraz Doğrulama): Veriyi k=5 veya k=10 parçaya böl, her seferinde 1 parçayı doğrulama kalan k-1 parçayı eğitim yap, ortalamasını al. Özellikle veri seti küçükken tek bir train/val ayrımına güvenmemek için şart. Test setine hiperparametre seçerken ASLA dokunulmaz (data leakage / veri sızıntısı olur!).
+4. Early Stopping ve Dropout (derin öğrenmede rastgele nöron kapatma, örn p=0.5).

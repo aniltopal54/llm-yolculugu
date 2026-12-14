@@ -1,0 +1,16 @@
+İşletim Sistemleri 6. hafta ders notu - Deadlock (Kilitlenme) ve Senkronizasyon
+tarih: 12 kasım perşembe sabah dersi (biraz geç girdim ilk 5 dk kaçtı)
+
+geçen hafta mutex ve semaphore konuşmuştuk, bugün kilitlenme yani deadlock konusuna girdik. iki veya daha fazla process birbirinin elindeki kaynağı bekliyorsa ve hiçbiri bırakamıyorsa sistem donup kalıyor buna deadlock deniyor. hoca gerçek hayattan tek şeritli köprüde karşı karşıya gelen iki araba örneğini verdi.
+
+Deadlock oluşması için 4 şartın AYNI ANDA sağlanması lazımmış (Coffman koşulları dedi hoca, sınavda 4'ünü de saymanızı isterim biri bile eksikse deadlock olmaz dedi!!):
+1) Mutual Exclusion (Karşılıklı dışlama): kaynak aynı anda tek bir process tarafından kullanılabiliyor (mesela yazıcı veya mutex kilidi). salt okunur dosyada bu sorun yok.
+2) Hold and Wait (Tut ve Bekle): process elinde en az 1 kaynağı tutarken başka bir processin elindeki kaynağı istiyor.
+3) No Preemption (Zorla geri alamama / kesintiye uğratamama): kaynağı tutan process kendi rızasıyla bırakmadan işletim sistemi elinden zorla alamıyor.
+4) Circular Wait (Döngüsel bekleme): P0 -> P1'in kaynağını bekliyor, P1 -> P2'yi, P2 -> P0'ı bekliyor. kaynak tahsis grafiğinde (Resource Allocation Graph - RAG) eğer her kaynak tipinden tek örnek (single instance) varsa döngü olması = kesin deadlock! AMA çoklu örnek (multiple instance) varsa döngü olması deadlock için gerekli ama yeterli değil!! (hoca burayı yıldızladı vizede doğru-yanlış sorusu olarak tuzak kurarmış).
+
+Peki deadlock ile başa çıkma yöntemleri neler:
+- Ostrich Algorithm (Devekuşu algoritması): hiçbir şey yapma görmezden gel :D şaka değilmiş Windows ve Linux son kullanıcı sistemlerinde çok nadir olduğu için performans kaybı yaşamamak adına genelde bunu seçiyormuş.
+- Deadlock Prevention (Önleme): yukarıdaki 4 Coffman şartından en az birini yapısal olarak imkansız hale getirmek. En pratiği Circular Wait'i kırmak -> tüm kaynaklara global bir numara verip processlerin kaynakları sadece artan sırada istemesini zorunlu kılmak.
+- Deadlock Avoidance (Kaçınma): Banker's Algorithm (Bankacı algoritması - Dijkstra). Sistem kaynak vermeden önce "bu kaynağı verirsem Safe State (güvenli durum) içinde kalır mıyım" diye kontrol ediyor. Dezavantajı: her processin baştan maksimum kaç kaynak isteyeceğini bilmek gerekiyor ki pratikte çok zor.
+- Detection & Recovery: olmasına izin ver, periyodik kontrol et, yakalarsan ya bir processi kill et ya da kaynağı rollback yap (starvation yani açlık riskine dikkat, hep aynı process kurban seçilmesin!).

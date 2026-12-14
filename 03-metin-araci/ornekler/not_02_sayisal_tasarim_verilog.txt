@@ -1,0 +1,19 @@
+Sayısal Tasarım / Verilog Lab Öncesi Ders Notları (Hafta 8 - Ardışıl Devreler ve Zamanlama)
+
+kombinasyonel devrelerde (combinational) çıkış sadece o anki girişe bağlıydı (mux, decoder, adder falan). bugün ardışıl (sequential) devrelere geçtik -> çıkış hem şu anki girişe hem de geçmiş duruma (state / bellek) bağlı!
+
+Latch vs Flip-Flop farkı çok soruluyor:
+- Latch: seviye tetiklemeli (level-sensitive). enable=1 olduğu sürece giriş değişirse çıkış da hemen etkilenir (transparent). gürültüye/glitch'e açık o yüzden FPGA tasarımında istenmez! Verilog'da combinational `always @(*)` bloğunda `if` yazıp `else` unutursan veya `case` içinde `default` koymazsan sentezleyici istemeden inferred latch üretir!! (hoca labda latch üreten koddan 20 puan kırarım dedi).
+- Flip-Flop (FF): kenar tetiklemeli (edge-triggered). Sadece saat sinyalinin yükselen kenarında (`posedge clk`) veya düşen kenarında (`negedge clk`) girişi örnekler.
+
+Verilog'da blocking (`=`) ve non-blocking (`<=`) atama kuralı:
+- Kombinasyonel mantık yazarken `always @(*)` içinde BLOCKING (`=`) kullan.
+- Ardışıl mantık (register / FF) yazarken `always @(posedge clk)` içinde NON-BLOCKING (`<=`) kullan.
+İkisini aynı always bloğunda sakın karıştırma yoksa simülasyonla FPGA üzerindeki donanım farklı çalışır (race condition).
+
+Zamanlama kısıtları (Timing Constraints):
+- Setup time (t_su): clock kenarı gelmeden ÖNCE verinin (D girişinin) en az ne kadar süre sabit kalması gerektiği.
+- Hold time (t_h): clock kenarı geldikten SONRA verinin en az ne kadar süre sabit kalması gerektiği.
+- Clock-to-Q gecikmesi (t_cq): clock kenarından sonra çıkışın Q'ya yansıma süresi.
+Maksimum saat periyodu hesabı: T_clk >= t_cq + t_comb_max + t_su
+Eğer Setup veya Hold ihlali (timing violation) olursa FF çıkışı 0 ile 1 arasında kararsız bir gerilimde asılı kalabiliyor -> buna METASTABILITY deniyor! Asenkron dış sinyali (mesela buton veya başka clock domain) içeri alırken metastability'yi azaltmak için 2 aşamalı FF (2-FF synchronizer) kullanılır.

@@ -1,0 +1,27 @@
+Veritabanı Yönetim Sistemleri - İndeksleme (B+ Tree vs Hash) ve ACID / İzolasyon Seviyeleri
+
+Tabloda 5 milyon satır varsa ve indeks yoksa `SELECT * FROM kullanicilar WHERE eposta = 'ali@ornek.com'` sorgusu Full Table Scan yapar (O(N) disk sayfası okur, çok yavaş).
+
+İndeks türleri:
+1) B+ Tree İndeks (PostgreSQL ve MySQL InnoDB varsayılanı):
+   - Dengeli ağaç yapısı, arama/ekleme/silme maliyeti O(log_b N).
+   - Veriye işaret eden gerçek kayıt göstericileri SADECE yaprak düğümlerde (leaf nodes) tutulur ve yapraklar birbirine çift yönlü bağlı liste (doubly linked list) ile bağlıdır.
+   - Bu sayede hem eşitlik (`=`) hem de aralık sorguları (`BETWEEN`, `>`, `<`, `ORDER BY`, `LIKE 'ank%'` önek araması) çok hızlı çalışır!
+   - Dikkat: `LIKE '%ankara'` gibi başı jokerli sorguda B+ Tree indeks KULLANILAMAZ!
+2) Hash İndeks:
+   - Sadece tam eşitlik (`=`) sorgularında O(1) ortalama erişim sağlar.
+   - Aralık sorgularını (`>`, `<`, `BETWEEN`) ve sıralamayı (`ORDER BY`) DESTEKLEMEZ çünkü hash fonksiyonu sıralamayı bozar.
+
+Çok sütunlu (Composite) indeks kuralı: `(departman_id, maas)` şeklinde indeks açtıysan soldan sağa kuralı (leftmost prefix) geçerlidir! Sadece `departman_id` veya `departman_id AND maas` sorgusunda indeks çalışır; ama tek başına `WHERE maas > 50000` yazarsan bu indeks işe yaramaz! Her sütuna gereksiz indeks açmak da iyi değil çünkü `INSERT`, `UPDATE`, `DELETE` işlemlerini yavaşlatır ve diskte ekstra yer kaplar.
+
+Transaction (İşlem) ve ACID özellikleri:
+- Atomicity (Bölünmezlik): Ya hep ya hiç (Undo log ile geri alınır).
+- Consistency (Tutarlılık): Kısıtların (foreign key, check vb.) işlem öncesi ve sonrası korunması.
+- Isolation (Yalıtım): Eşzamanlı işlemlerin birbirinin ara durumunu bozmaması.
+- Durability (Kalıcılık): Commit edildikten sonra elektrik kesilse bile verinin kaybolmaması (WAL - Write-Ahead Logging / Redo log sayesinde).
+
+Eşzamanlılık anomalileri:
+- Dirty Read: Henüz commit edilmemiş değişikliği okumak (sonra karşı taraf rollback yaparsa çöp veri okunmuş olur).
+- Non-Repeatable Read: Aynı transaction içinde aynı satırı iki kez okuduğunda arada başka biri UPDATE+COMMIT yaptığı için farklı değer görmek.
+- Phantom Read: Aynı `WHERE` koşuluyla iki kez okuduğunda arada başka biri INSERT+COMMIT yaptığı için yeni "hayalet" satırların belirmesi.
+İzolasyon seviyeleri (zayıftan güçlüye): Read Uncommitted -> Read Committed (PostgreSQL varsayılanı, Dirty Read'i önler) -> Repeatable Read (MySQL InnoDB varsayılanı) -> Serializable (en güvenli ama en düşük eşzamanlı performans).
