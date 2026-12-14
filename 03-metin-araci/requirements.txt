@@ -1,0 +1,4 @@
+# Araç sıfır dış bağımlılıkla (Python standart kütüphanesi: argparse, pathlib, urllib) doğrudan çalışır.
+# İsteğe bağlı yardımcı paketler:
+google-genai>=1.0.0
+python-dotenv>=1.0.0
