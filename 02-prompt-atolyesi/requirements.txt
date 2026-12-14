@@ -1,0 +1,4 @@
+# Script sıfır dış bağımlılıkla (standart kütüphane urllib ile) doğrudan çalışır.
+# İsteğe bağlı olarak resmi Google GenAI SDK'sını da kurabilirsiniz:
+google-genai>=1.0.0
+python-dotenv>=1.0.0

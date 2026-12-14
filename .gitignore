@@ -1,0 +1,19 @@
+# Ortam değişkenleri ve gizli anahtarlar
+.env
+*.env.local
+
+# Python önbellek ve sanal ortamlar
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# IDE ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Geçici çalışma logları
+sonuclar_detay.json

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "eposta": "Dün gece yaşadığım bağlantı sorununu 10 dakika içinde çözen destek ekibinize çok minnettarım, harikasınız.",
+    "beklenen": "TESEKKUR",
+    "not": "Doğrudan memnuniyet ve teşekkür mesajı"
+  },
+  {
+    "id": 2,
+    "eposta": "Kurumsal paketinizde yıllık ödemeye geçtiğimizde fatura kesim tarihi ve kullanıcı limiti nasıl güncelleniyor?",
+    "beklenen": "BILGI",
+    "not": "Doğrudan işleyiş ve paket bilgisi sorusu"
+  },
+  {
+    "id": 3,
+    "eposta": "Üç gündür siparişim hazırlık aşamasında görünüyor, müşteri hizmetlerinizi aradığımda kimseye ulaşamıyorum.",
+    "beklenen": "SIKAYET",
+    "not": "Gecikme ve iletişim aksaklığı şikayeti"
+  },
+  {
+    "id": 4,
+    "eposta": "Ödeme altyapımız şu an tamamen durdu, müşterilerimiz sepette 500 hatası alıyor, derhal müdahale gerekiyor!",
+    "beklenen": "ACIL",
+    "not": "Canlı sistemin tamamen durması"
+  },
+  {
+    "id": 5,
+    "eposta": "Harika bir güncelleme yapmışsınız gerçekten, tebrikler! Sayenizde sabah 9'dan beri hiçbir raporu dışa aktaramıyoruz.",
+    "beklenen": "SIKAYET",
+    "not": "İronik/iğneleyici övgü içeren özellik bozulması şikayeti"
+  },
+  {
+    "id": 6,
+    "eposta": "Merhaba, iyi çalışmalar. Az önce panelimizde başka bir firmanın müşteri faturalarını görmeye başladık, rica etsem kontrol eder misiniz? Teşekkürler.",
+    "beklenen": "ACIL",
+    "not": "Kibar bir dille yazılmış olsa da kritik veri sızıntısı / güvenlik ihlali"
+  },
+  {
+    "id": 7,
+    "eposta": "API yanıt süreleriniz son 1 saattir 200 ms yerine 12 saniyeye çıktı, canlı entegrasyonumuz zaman aşımına düşmeye başladı.",
+    "beklenen": "ACIL",
+    "not": "Canlı üretim entegrasyonunu durma noktasına getiren kritik servis kesintisi"
+  },
+  {
+    "id": 8,
+    "eposta": "Geçen hafta açtığım #4821 numaralı destek kaydının güncel durumunu ve tahmini tamamlanma süresini öğrenebilir miyim?",
+    "beklenen": "BILGI",
+    "not": "Sitem içermeyen rutin durum sorgulama mesajı"
+  },
+  {
+    "id": 9,
+    "eposta": "İlk başta kurulum oldukça karmaşık gelmişti ve bayağı zorlanmıştım ama gönderdiğiniz rehber videodan sonra her şey tıkır tıkır çalıştı, elinize sağlık.",
+    "beklenen": "TESEKKUR",
+    "not": "Geçmişteki bir zorluktan bahsetse de ana mesaj çözümden duyulan memnuniyet"
+  },
+  {
+    "id": 10,
+    "eposta": "Çok acil merak ediyorum, mobil uygulamanıza karanlık mod (dark mode) özelliği bu yıl gelecek mi acaba?",
+    "beklenen": "BILGI",
+    "not": "İçinde 'çok acil' ifadesi geçse de gerçekte sıradan bir özellik sorusu"
+  }
+]
