@@ -17,10 +17,29 @@ P1_KISA = """Aşağıdaki müşteri e-postasının tonunu ve amacını sınıfla
 E-posta: "{eposta}"
 """
 
+# 2. AŞAMA: Ayrıntılı Prompt (Tek değişiklik: Kategori tanımları ve sınır kuralları eklendi)
+_KATEGORI_TANIMLARI = """Aşağıdaki müşteri e-postasının tonunu ve amacını verilen kategori kurallarına göre sınıflandır:
+
+Kategori Tanımları:
+- ACIL: Yalnızca canlı sistemin/üretim ortamının durması, kritik zaman aşımı (timeout) veya veri sızıntısı/güvenlik ihlali durumları. Mesaj çok kibar yazılmış olsa bile güvenlik veya canlı kesinti varsa ACIL seçilmelidir.
+- SIKAYET: Hizmet gecikmesi, çalışmayan yan özellikler, fatura hatası veya memnuniyetsizlik bildirimleri. İronik/iğneleyici övgü ("harika bozmuşsunuz" vb.) içeren mesajlar SIKAYET'tir.
+- TESEKKUR: Sorunun çözülmesinden veya hizmet kalitesinden duyulan memnuniyet. Mesajın başında geçmişte yaşanan bir zorluk anlatılsa bile sonuçta memnuniyet bildiriliyorsa TESEKKUR seçilmelidir.
+- BILGI: Fiyat, paket kapsamı, özellik takvimi veya mevcut destek kaydının durumunu sitem etmeden öğrenme talepleri. Mesajda "çok acil merak ediyorum" gibi ifadeler geçse bile gerçek bir kesinti/güvenlik riski yoksa BILGI seçilmelidir."""
+
+P2_AYRINTILI = _KATEGORI_TANIMLARI + """
+
+E-posta: "{eposta}"
+"""
+
 PROMPTLAR = {
     "p1_kisa": {
         "baslik": "1. Kısa Prompt (Zero-shot)",
         "degisiklik": "Başlangıç noktası: Yalnızca görev ve etiket isimleri",
         "sablon": P1_KISA,
+    },
+    "p2_ayrintili": {
+        "baslik": "2. Ayrıntılı Prompt",
+        "degisiklik": "+ Kategori tanımları ve sınır kuralları eklendi",
+        "sablon": P2_AYRINTILI,
     },
 }
