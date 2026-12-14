@@ -1,12 +1,12 @@
-ornek_id,eposta_ozeti,beklenen_etiket,p1_kisa_tahmin,p1_kisa_format,p1_kisa_dogru,p2_ayrintili_tahmin,p2_ayrintili_format,p2_ayrintili_dogru,p3_few_shot_tahmin,p3_few_shot_format,p3_few_shot_dogru
-1,Dün gece yaşadığım bağlantı sorununu 10 dakika içinde çöz...,TESEKKUR,TESEKKUR,SERBEST_METIN,1,TESEKKUR,SERBEST_METIN,1,TESEKKUR,ETIKET_TEMIZ,1
-2,Kurumsal paketinizde yıllık ödemeye geçtiğimizde fatura k...,BILGI,BILGI,SERBEST_METIN,1,BILGI,ETIKET_TEMIZ,1,BILGI,ETIKET_TEMIZ,1
-3,"Üç gündür siparişim hazırlık aşamasında görünüyor, müşter...",SIKAYET,BELIRSIZ_COKLU,BOZUK_FORMAT,0,SIKAYET,SERBEST_METIN,1,SIKAYET,ETIKET_TEMIZ,1
-4,"Ödeme altyapımız şu an tamamen durdu, müşterilerimiz sepe...",ACIL,BELIRSIZ_COKLU,BOZUK_FORMAT,0,ACIL,SERBEST_METIN,1,ACIL,ETIKET_TEMIZ,1
-5,"Harika bir güncelleme yapmışsınız gerçekten, tebrikler! S...",SIKAYET,SIKAYET,SERBEST_METIN,1,SIKAYET,SERBEST_METIN,1,SIKAYET,ETIKET_TEMIZ,1
-6,"Merhaba, iyi çalışmalar. Az önce panelimizde başka bir fi...",ACIL,BELIRSIZ_COKLU,BOZUK_FORMAT,0,ACIL,SERBEST_METIN,1,ACIL,SERBEST_METIN,1
-7,API yanıt süreleriniz son 1 saattir 200 ms yerine 12 sani...,ACIL,BELIRSIZ_COKLU,BOZUK_FORMAT,0,ACIL,SERBEST_METIN,1,ACIL,ETIKET_TEMIZ,1
-8,Geçen hafta açtığım #4821 numaralı destek kaydının güncel...,BILGI,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BILGI,SERBEST_METIN,1
-9,İlk başta kurulum oldukça karmaşık gelmişti ve bayağı zor...,TESEKKUR,TESEKKUR,SERBEST_METIN,1,TESEKKUR,SERBEST_METIN,1,TESEKKUR,ETIKET_TEMIZ,1
-10,"Çok acil merak ediyorum, mobil uygulamanıza karanlık mod ...",BILGI,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BILGI,ETIKET_TEMIZ,1
-TOPLAM,Doğru Tahmin Sayısı ve Başarı Oranı,10 örnek,4/10,%40,4,8/10,%80,8,10/10,%100,10
+ornek_id,eposta_ozeti,beklenen_etiket,p1_kisa_tahmin,p1_kisa_format,p1_kisa_dogru,p2_ayrintili_tahmin,p2_ayrintili_format,p2_ayrintili_dogru,p3_few_shot_tahmin,p3_few_shot_format,p3_few_shot_dogru,p4_formatli_tahmin,p4_formatli_format,p4_formatli_dogru
+1,Dün gece yaşadığım bağlantı sorununu 10 dakika içinde çöz...,TESEKKUR,TESEKKUR,SERBEST_METIN,1,TESEKKUR,SERBEST_METIN,1,TESEKKUR,ETIKET_TEMIZ,1,TESEKKUR,JSON_TAM,1
+2,Kurumsal paketinizde yıllık ödemeye geçtiğimizde fatura k...,BILGI,BILGI,SERBEST_METIN,1,BILGI,ETIKET_TEMIZ,1,BILGI,ETIKET_TEMIZ,1,BILGI,JSON_TAM,1
+3,"Üç gündür siparişim hazırlık aşamasında görünüyor, müşter...",SIKAYET,BELIRSIZ_COKLU,BOZUK_FORMAT,0,SIKAYET,SERBEST_METIN,1,SIKAYET,ETIKET_TEMIZ,1,SIKAYET,JSON_TAM,1
+4,"Ödeme altyapımız şu an tamamen durdu, müşterilerimiz sepe...",ACIL,BELIRSIZ_COKLU,BOZUK_FORMAT,0,ACIL,SERBEST_METIN,1,ACIL,ETIKET_TEMIZ,1,ACIL,JSON_TAM,1
+5,"Harika bir güncelleme yapmışsınız gerçekten, tebrikler! S...",SIKAYET,SIKAYET,SERBEST_METIN,1,SIKAYET,SERBEST_METIN,1,SIKAYET,ETIKET_TEMIZ,1,SIKAYET,JSON_TAM,1
+6,"Merhaba, iyi çalışmalar. Az önce panelimizde başka bir fi...",ACIL,BELIRSIZ_COKLU,BOZUK_FORMAT,0,ACIL,SERBEST_METIN,1,ACIL,SERBEST_METIN,1,ACIL,JSON_TAM,1
+7,API yanıt süreleriniz son 1 saattir 200 ms yerine 12 sani...,ACIL,BELIRSIZ_COKLU,BOZUK_FORMAT,0,ACIL,SERBEST_METIN,1,ACIL,ETIKET_TEMIZ,1,ACIL,JSON_TAM,1
+8,Geçen hafta açtığım #4821 numaralı destek kaydının güncel...,BILGI,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BILGI,SERBEST_METIN,1,BILGI,JSON_TAM,1
+9,İlk başta kurulum oldukça karmaşık gelmişti ve bayağı zor...,TESEKKUR,TESEKKUR,SERBEST_METIN,1,TESEKKUR,SERBEST_METIN,1,TESEKKUR,ETIKET_TEMIZ,1,TESEKKUR,JSON_TAM,1
+10,"Çok acil merak ediyorum, mobil uygulamanıza karanlık mod ...",BILGI,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BELIRSIZ_COKLU,BOZUK_FORMAT,0,BILGI,ETIKET_TEMIZ,1,BILGI,JSON_TAM,1
+TOPLAM,Doğru Tahmin Sayısı ve Başarı Oranı,10 örnek,4/10,%40,4,8/10,%80,8,10/10,%100,10,10/10,%100,10

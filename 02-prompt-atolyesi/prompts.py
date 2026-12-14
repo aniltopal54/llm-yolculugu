@@ -52,6 +52,18 @@ P3_FEW_SHOT = _KATEGORI_TANIMLARI + _FEW_SHOT_ORNEKLER + """
 E-posta: "{eposta}"
 """
 
+# 4. AŞAMA: Çıktı Formatı Belirlenmiş Prompt (Tek değişiklik: Kesin JSON şeması kuralı eklendi)
+_FORMAT_KURALI = """
+
+Çıktı Formatı Kuralı:
+Hiçbir açıklama, yorum veya Markdown kod bloğu (```) yazma. Yalnızca aşağıdaki geçerli JSON formatında tek satır yanıt ver:
+{"kategori": "<ACIL|SIKAYET|TESEKKUR|BILGI>"}"""
+
+P4_FORMATLI = _KATEGORI_TANIMLARI + _FEW_SHOT_ORNEKLER + _FORMAT_KURALI + """
+
+E-posta: "{eposta}"
+"""
+
 PROMPTLAR = {
     "p1_kisa": {
         "baslik": "1. Kısa Prompt (Zero-shot)",
@@ -67,5 +79,10 @@ PROMPTLAR = {
         "baslik": "3. Örnekli (Few-shot) Prompt",
         "degisiklik": "+ Her kategori için nüanslı 4 örnek eklendi",
         "sablon": P3_FEW_SHOT,
+    },
+    "p4_formatli": {
+        "baslik": "4. Çıktı Formatlı Prompt (JSON)",
+        "degisiklik": "+ Katı JSON çıktı şeması kısıtı eklendi",
+        "sablon": P4_FORMATLI,
     },
 }

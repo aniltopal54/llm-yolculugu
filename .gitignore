@@ -15,5 +15,6 @@ env/
 .DS_Store
 Thumbs.db
 
-# Geçici çalışma logları
+# Geçici çalışma logları ve yerel görsel önizleme sunucusu
 sonuclar_detay.json
+02-prompt-atolyesi/arayuz.py
